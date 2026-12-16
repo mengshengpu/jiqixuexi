@@ -1,0 +1,29 @@
+# 自习室座位识别配置
+# 坐标均为归一化值(0~1)，按画面宽高缩放
+
+model:
+  weights: yolov8n.pt      # 首次运行会自动从 GitHub Release 下载
+  conf: 0.25               # 检测置信度阈值
+  iou: 0.45                # NMS IoU 阈值
+  image_size: 640          # 推理输入尺寸
+
+input:
+  source: camera           # camera | image | video
+  path: ""                 # source 为 image/video 时填写文件路径
+  camera_index: 0          # 摄像头编号
+
+seats:
+  mode: grid               # grid | polygon
+  grid:
+    rows: 2                # 座位行数
+    cols: 3                # 座位列数
+    margin_x: 0.05         # 左右留白比例
+    margin_y: 0.10         # 上下留白比例
+    gap_x: 0.02            # 座位横向间隔比例
+    gap_y: 0.06            # 座位纵向间隔比例
+  polygon: []
+  # polygon 示例（mode 改为 polygon 后生效）:
+  # - id: A1
+  #   points: [[0.05, 0.10], [0.30, 0.10], [0.30, 0.45], [0.05, 0.45]]
+  # - id: A2
+  #   points: [[0.35, 0.10], [0.60, 0.10], [0.60, 0.45], [0.35, 0.45]]
